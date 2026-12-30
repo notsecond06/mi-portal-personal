@@ -88,7 +88,19 @@
     menuToggle.setAttribute('aria-expanded', String(isOpen));
     menuToggle.setAttribute('aria-label', isOpen ? 'Cerrar menú de navegación' : 'Abrir menú de navegación');
     mobileMenu.classList.toggle('is-open', isOpen);
+    if (!isOpen && mobileMenu.contains(document.activeElement)) menuToggle.focus();
+    mobileMenu.inert = !isOpen;
+    document.querySelectorAll('main, footer').forEach((el) => { el.inert = isOpen; });
     mobileMenu.setAttribute('aria-hidden', String(!isOpen));
+    if (isOpen) {
+      const focusFirstLink = () => {
+        if (mobileMenu.inert || !mobileMenuLinks.length) return;
+        const link = mobileMenuLinks[0];
+        if (getComputedStyle(link).visibility === 'visible') link.focus();
+        else requestAnimationFrame(focusFirstLink);
+      };
+      focusFirstLink();
+    }
     document.body.style.overflow = isOpen ? 'hidden' : '';
   };
 
@@ -129,7 +141,7 @@
       (entries, observer) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
+            entry.target.classList.replace('is-pending', 'is-visible');
             observer.unobserve(entry.target);
           }
         });
@@ -140,7 +152,10 @@
       }
     );
 
-    revealItems.forEach((item) => revealObserver.observe(item));
+    revealItems.forEach((item) => {
+      revealObserver.observe(item);
+      item.classList.add('is-pending');
+    });
   }
 
   // 5. Enlace activo en la navegación según la sección visible
@@ -186,9 +201,11 @@
         const matches = filter === 'all' || category === filter;
         item.classList.toggle('is-hidden', !matches);
         if (matches) {
+          item.classList.remove('is-pending');
           item.classList.add('is-visible');
         }
       });
+      onScroll();
     });
   });
 
@@ -223,6 +240,7 @@
 
     if (typeof hobbyDialog.showModal === 'function') {
       hobbyDialog.showModal();
+      hobbyDialog.scrollTop = 0;
     }
   };
 
@@ -252,7 +270,7 @@
   // 8. Copiar correo con notificación (toast)
   const copyEmailBtn = document.getElementById('copyEmailBtn');
   const toastEl = document.getElementById('toast');
-  const emailAddress = 'segundo24vasquez@gmail.com';
+  const emailAddress = document.getElementById('contactEmailLink')?.textContent.trim();
   let toastTimeout = null;
 
   const showToast = (message) => {
@@ -265,7 +283,7 @@
     }, 2600);
   };
 
-  if (copyEmailBtn) {
+  if (copyEmailBtn && emailAddress) {
     copyEmailBtn.addEventListener('click', async () => {
       try {
         if (navigator.clipboard && window.isSecureContext) {
@@ -277,9 +295,13 @@
           tempInput.style.position = 'fixed';
           tempInput.style.opacity = '0';
           document.body.appendChild(tempInput);
-          tempInput.select();
-          document.execCommand('copy');
-          document.body.removeChild(tempInput);
+          try {
+            tempInput.select();
+            if (!document.execCommand('copy')) throw new Error('Copy failed');
+          } finally {
+            tempInput.remove();
+            copyEmailBtn.focus({ preventScroll: true });
+          }
         }
         showToast('Correo copiado al portapapeles');
       } catch {
