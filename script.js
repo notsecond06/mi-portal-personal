@@ -8,7 +8,7 @@
     fpv: {
       kicker: 'Aire & imagen',
       title: 'Vuelo FPV y edición 4K',
-      image: 'assets/hobby-fpv.jpg',
+      image: 'assets/hobby-fpv.webp',
       alt: 'Dron FPV volando sobre costa tropical verde al atardecer',
       text:
         'Volar de forma recreativa con mi DJI Avata 2 me da otra forma de mirar los paisajes de Panamá. Me gusta planear líneas suaves al atardecer, practicar control y después dedicar tiempo a la edición en 4K: ritmo de cortes, música y un ajuste de color natural que transmita el ambiente del vuelo.',
@@ -17,7 +17,7 @@
     gaming: {
       kicker: 'Ocio digital',
       title: 'Gaming cooperativo y competitivo en PC',
-      image: 'assets/hobby-gaming.jpg',
+      image: 'assets/hobby-gaming.webp',
       alt: 'Escritorio minimalista oscuro de PC gaming con iluminación cálida y verde azulado',
       text:
         'Jugar en PC es mi manera favorita de cerrar el día y compartir con amigos. Alterno entre el lado creativo y relajado de Minecraft, partidas más intensas y competitivas en Fortnite y descubrir distintos géneros y retos dentro de Steam.',
@@ -26,7 +26,7 @@
     'tech-ai': {
       kicker: 'Laboratorio personal',
       title: 'Tecnología, código e IA',
-      image: 'assets/hobby-tech-ai.jpg',
+      image: 'assets/hobby-tech-ai.webp',
       alt: 'Portátil oscuro con código en un escritorio cálido junto a libreta y café',
       text:
         'Fuera de los proyectos corporativos disfruto probar herramientas nuevas, flujos asistidos por inteligencia artificial y prototipos pequeños con Python o JavaScript. Muchas veces todo empieza con una pregunta simple: «¿qué tan rápido puedo construir esto para probar si funciona?».',

@@ -10,12 +10,14 @@ mi-portal-personal/
 ├── styles.css          # Sistema de diseño oscuro (CSS variables, responsive, animaciones)
 ├── script.js           # Navegación móvil, filtros de trayectoria, modal e interacciones
 ├── assets/
-│   ├── hero-panama.jpg # Imagen aérea de portada (Panamá al atardecer)
-│   ├── hobby-fpv.jpg   # Tarjeta visual de vuelo FPV (DJI Avata 2) y video 4K
-│   ├── hobby-gaming.jpg# Tarjeta visual de gaming en PC
-│   └── hobby-tech-ai.jpg # Tarjeta visual de tecnología, código e IA
+│   ├── hero-panama.webp # Imagen aérea de portada (Panamá al atardecer)
+│   ├── hobby-fpv.webp   # Tarjeta visual de vuelo FPV (DJI Avata 2) y video 4K
+│   ├── hobby-gaming.webp# Tarjeta visual de gaming en PC
+│   └── hobby-tech-ai.webp # Tarjeta visual de tecnología, código e IA
 └── README.md           # Guía de uso local, validación y despliegue en GitHub Pages
 ```
+
+Las cuatro imágenes se sirven en WebP con calidad 86. Los JPEG originales se conservan como fuentes. La portada JPEG también se usa para las vistas previas sociales. Si cambia el dominio, actualiza la URL canónica, Open Graph, Twitter y JSON-LD en `index.html`.
 
 ## Secciones incluidas
 
