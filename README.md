@@ -28,7 +28,7 @@ mi-portal-personal/
    - Experimentación con tecnología, programación e inteligencia artificial en proyectos propios.
 5. **Contacto y enlaces**: Enlaces limpios a LinkedIn y GitHub, más correo con botón para copiar al portapapeles.
 
-> **Nota de privacidad:** Por seguridad al publicar este portal de forma abierta, no se incluyó el número de teléfono personal del PDF de LinkedIn. Puedes añadirlo o editar el correo en `index.html` y `script.js` si lo deseas.
+> **Nota de privacidad:** Por seguridad al publicar este portal de forma abierta, no se incluyó el número de teléfono personal del PDF de LinkedIn. Puedes añadirlo o editar el correo visible y su enlace `mailto:` en `index.html` si lo deseas.
 
 ## Cómo abrirlo localmente
 

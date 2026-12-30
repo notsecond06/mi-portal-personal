@@ -337,6 +337,7 @@ dd {
 }
 
 .mobile-menu.is-open {
+  transition-property: none;
   pointer-events: auto;
   visibility: visible;
 }
@@ -355,6 +356,8 @@ dd {
 }
 
 .mobile-menu__panel {
+  max-height: calc(100% - var(--header-h) - 1rem);
+  overflow-y: auto;
   position: absolute;
   top: var(--header-h);
   right: 1rem;
@@ -1237,7 +1240,8 @@ dd {
   background: var(--bg-elevated);
   color: var(--text);
   box-shadow: 0 32px 80px rgba(0, 0, 0, 0.7);
-  overflow: hidden;
+  overflow: auto;
+  overscroll-behavior: contain;
 }
 
 .hobby-dialog::backdrop {
@@ -1333,13 +1337,15 @@ dd {
 /* ==========================================================================
    Animaciones suaves al hacer scroll
    ========================================================================== */
-.reveal {
+.reveal.is-pending:not(:focus-within) {
   opacity: 0;
   transform: translateY(18px);
   transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
 }
 
-.reveal.is-visible {
+.reveal.is-visible,
+.reveal.is-pending:focus-within {
+  transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
   opacity: 1;
   transform: translateY(0);
 }
