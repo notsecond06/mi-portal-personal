@@ -17,7 +17,9 @@ mi-portal-personal/
 └── README.md           # Guía de uso local, validación y despliegue en GitHub Pages
 ```
 
-Las cuatro imágenes se sirven en WebP con calidad 86. Los JPEG originales se conservan como fuentes. La portada JPEG también se usa para las vistas previas sociales. Si cambia el dominio, actualiza la URL canónica, Open Graph, Twitter y JSON-LD en `index.html`.
+Las cuatro imágenes principales se sirven en WebP con calidad 86. La portada también ofrece variantes de 512 y 800 px generadas desde el JPEG con calidad 84. El navegador elige según el ancho y la densidad de pantalla. Los JPEG originales se conservan como fuentes. La portada JPEG también se usa para las vistas previas sociales. Si cambia el dominio, actualiza la URL canónica, Open Graph, Twitter y JSON-LD en `index.html`.
+
+Las fuentes variables latinas de Fontsource se alojan en `assets/fonts/`. Las versiones y licencias están en `LICENSES.txt`. Se precargan las dos familias principales.
 
 ## Secciones incluidas
 
